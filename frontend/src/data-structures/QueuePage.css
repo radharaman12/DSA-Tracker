@@ -13,48 +13,53 @@
 .queue-label {
   font-weight: 700;
   color: var(--text-h);
+  font-family: var(--mono);
+  font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
 }
 .queue-track {
   display: flex;
   flex-direction: row;
-  border-top: 4px solid var(--border, #e5e4e7);
-  border-bottom: 4px solid var(--border, #e5e4e7);
+  border-top: 3px solid var(--border);
+  border-bottom: 3px solid var(--border);
   padding: 10px 20px;
   min-width: 300px;
   min-height: 80px;
-  background: var(--code-bg, #f4f3ec);
+  background: var(--code-bg);
   gap: 12px;
   overflow-x: auto;
   align-items: center;
+  border-radius: 4px;
 }
 .queue-empty {
-  color: #a19ea8;
-  font-weight: 600;
+  color: var(--text-muted);
+  font-weight: 500;
+  font-family: var(--mono);
   width: 100%;
   text-align: center;
 }
 .queue-cell {
-  background: var(--bg, #fff);
-  border: 2px solid var(--border, #e5e4e7);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   color: var(--text-h);
-  font-size: 1.5rem;
+  font-size: 1.4rem;
+  font-family: var(--mono);
   font-weight: 700;
   text-align: center;
-  padding: 16px 20px;
-  border-radius: 8px;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  animation: slide-left 0.4s ease-out;
+  padding: 14px 20px;
+  border-radius: 6px;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  animation: slide-left 0.35s ease-out;
   flex-shrink: 0;
 }
 .queue-cell.active {
-  border-color: #6366f1;
-  background: #6366f1;
-  color: #fff;
-  transform: scale(1.05);
-  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+  border-color: var(--viz-active);
+  background: var(--viz-active) !important;
+  color: var(--viz-active-text) !important;
+  transform: scale(1.04);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
   z-index: 10;
 }
 @keyframes slide-left {

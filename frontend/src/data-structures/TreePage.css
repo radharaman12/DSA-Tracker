@@ -9,8 +9,9 @@
   padding-top: 20px;
 }
 .tree-empty-msg {
-  color: #a19ea8;
-  font-weight: 600;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 500;
   margin-top: 100px;
 }
 
@@ -20,7 +21,7 @@
 .tf-tree ul {
   padding-top: 20px;
   position: relative;
-  transition: all 0.5s;
+  transition: all 0.4s;
   display: flex;
   padding-left: 0;
   list-style-type: none;
@@ -31,7 +32,7 @@
   list-style-type: none;
   position: relative;
   padding: 20px 10px 0 10px;
-  transition: all 0.5s;
+  transition: all 0.4s;
 }
 
 /* Connectors */
@@ -39,12 +40,12 @@
   content: '';
   position: absolute;
   top: 0; right: 50%;
-  border-top: 2px solid var(--border, #e5e4e7);
+  border-top: 2px solid var(--border);
   width: 50%; height: 20px;
 }
 .tf-tree li::after {
   right: auto; left: 50%;
-  border-left: 2px solid var(--border, #e5e4e7);
+  border-left: 2px solid var(--border);
 }
 .tf-tree li:only-child::after, .tf-tree li:only-child::before {
   display: none;
@@ -56,7 +57,7 @@
   border: 0 none;
 }
 .tf-tree li:last-child::before {
-  border-right: 2px solid var(--border, #e5e4e7);
+  border-right: 2px solid var(--border);
   border-radius: 0 5px 0 0;
 }
 .tf-tree li:first-child::after {
@@ -68,36 +69,37 @@
   content: '';
   position: absolute;
   top: 0; left: 50%;
-  border-left: 2px solid var(--border, #e5e4e7);
+  border-left: 2px solid var(--border);
   width: 0; height: 20px;
   transform: translateX(-1px);
 }
 
 .tf-nc {
   display: inline-block;
-  padding: 12px 16px;
+  padding: 10px 16px;
   border-radius: 50%;
-  min-width: 50px;
-  min-height: 50px;
-  line-height: 26px;
-  background: var(--bg, #fff);
-  border: 2px solid var(--border, #e5e4e7);
+  min-width: 48px;
+  min-height: 48px;
+  line-height: 28px;
+  background: var(--card-bg);
+  border: 2px solid var(--border);
   color: var(--text-h);
+  font-family: var(--mono);
   font-weight: 700;
   font-size: 1.1rem;
-  transition: all 0.3s;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
   animation: scale-up 0.3s ease-out;
 }
 .tf-nc.empty {
   visibility: hidden;
 }
 .tf-nc.active {
-  border-color: #6366f1;
-  background: #6366f1;
-  color: #fff;
+  border-color: var(--viz-active);
+  background: var(--viz-active) !important;
+  color: var(--viz-active-text) !important;
   transform: scale(1.1);
-  box-shadow: 0 8px 16px rgba(99, 102, 241, 0.25);
+  box-shadow: 0 8px 18px rgba(251, 191, 36, 0.3);
 }
 
 @keyframes scale-up {

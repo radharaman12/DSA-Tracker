@@ -1,10 +1,11 @@
+.graph-container,
 .graph-visualizer {
   position: relative;
   margin-bottom: 40px;
   height: 350px;
-  background: var(--code-bg, #f4f3ec);
-  border: 1px solid var(--border, #e5e4e7);
-  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
   overflow: hidden;
   display: flex;
   justify-content: center;
@@ -19,38 +20,43 @@
   pointer-events: none;
 }
 .graph-edge {
-  stroke: #a19ea8;
+  stroke: #94a3b8;
   stroke-width: 3;
 }
 .graph-empty {
-  color: #a19ea8;
-  font-weight: 600;
-  font-size: 1.1rem;
+  color: var(--text-muted);
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 1.05rem;
 }
 .graph-node {
   position: absolute;
   width: 50px;
   height: 50px;
-  background: var(--bg, #fff);
-  border: 2px solid var(--border, #e5e4e7);
+  background: var(--card-bg);
+  border: 2px solid var(--border);
   border-radius: 50%;
   display: flex;
   justify-content: center;
   align-items: center;
   font-weight: 700;
+  font-family: var(--mono);
   color: var(--text-h);
-  transform: translate(-50%, -50%); /* Center based on left/top */
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
-  animation: pop-in 0.3s ease-out;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  animation: pop-in 0.25s ease-out;
   cursor: grab;
   z-index: 10;
-  transition: background 0.3s, border-color 0.3s, color 0.3s;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+  user-select: none;
+  touch-action: none;
 }
 .graph-node.active {
-  background: #6366f1;
-  border-color: #6366f1;
-  color: #fff;
+  background: var(--viz-active) !important;
+  border-color: var(--viz-active) !important;
+  color: var(--viz-active-text) !important;
   transform: translate(-50%, -50%) scale(1.1);
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.4);
 }
 @keyframes pop-in {
   from { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
@@ -58,18 +64,14 @@
 }
 
 .graph-edge.active {
-  stroke: #6366f1;
+  stroke: var(--viz-active);
   stroke-width: 4;
-  filter: drop-shadow(0 0 5px rgba(99, 102, 241, 0.5));
-}
-.graph-node {
-  user-select: none;
-  touch-action: none;
+  filter: drop-shadow(0 0 6px rgba(245, 158, 11, 0.5));
 }
 .graph-node.dragging {
-  opacity: 0.8;
+  opacity: 0.85;
   transform: translate(-50%, -50%) scale(1.15);
-  box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
   cursor: grabbing;
 }
 .graph-controls-box {

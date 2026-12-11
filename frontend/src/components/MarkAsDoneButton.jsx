@@ -19,7 +19,7 @@ const MarkAsDoneButton = ({ topicId, topicName }) => {
         });
         const completed = res.data.user.completedTopics || [];
         setIsDone(completed.includes(topicId));
-      } catch (err) {
+      } catch {
         console.error("Failed to fetch status");
       }
     };
@@ -41,7 +41,7 @@ const MarkAsDoneButton = ({ topicId, topicName }) => {
       
       const completed = res.data.completedTopics || [];
       setIsDone(completed.includes(topicId));
-    } catch (err) {
+    } catch {
       console.error("Failed to update progress");
     } finally {
       setLoading(false);

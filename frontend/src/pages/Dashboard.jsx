@@ -108,11 +108,11 @@ const Dashboard = () => {
             <div className="progress-bar-container" style={{ width: '100%', height: '12px', background: 'var(--border)', borderRadius: '6px', overflow: 'hidden', margin: '1rem 0' }}>
               <div 
                 className="progress-bar-fill" 
-                style={{ width: `${problemsPercentage}%`, height: '100%', background: 'linear-gradient(90deg, #6366f1, #a855f7)', transition: 'width 0.5s ease-out' }}
+                style={{ width: `${problemsPercentage}%`, height: '100%', background: 'linear-gradient(90deg, #0062ff, #10b981)', transition: 'width 0.5s ease-out' }}
               ></div>
             </div>
             <p style={{ color: 'var(--text)', fontSize: '0.9rem', margin: 0 }}>
-              Track interview-ready coding problems across Arrays, Strings, Trees, Graphs, and DP. All progress synced to MongoDB.
+              Track interview-ready coding problems across Arrays, Strings, Trees, Graphs, and DP. All progress synced to your account.
             </p>
           </>
         ) : (

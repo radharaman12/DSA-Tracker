@@ -7,38 +7,76 @@ import './SheetPage.css';
 
 export default function SheetPage() {
   const { user } = useContext(AuthContext);
-  const [completedProblems, setCompletedProblems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [completedProblems, setCompletedProblems] = useState(() => {
+    try {
+      const localData = localStorage.getItem('guest_solved_problems');
+      return localData ? JSON.parse(localData) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [loading, setLoading] = useState(false);
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [selectedDifficulty, setSelectedDifficulty] = useState('All');
   const [statusFilter, setStatusFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [togglingId, setTogglingId] = useState(null);
 
-  // Fetch initial solved status from MongoDB via profile
+  // Fetch initial solved status from MongoDB via profile when logged in
   useEffect(() => {
-    if (!user) return;
+    let isMounted = true;
+
+    if (!user) {
+      return;
+    }
 
     const fetchSolvedData = async () => {
+      setLoading(true);
       try {
         const res = await axios.get(`${import.meta.env.VITE_API_URL || 'http://localhost:5001'}` + '/api/profile', {
           headers: { Authorization: `Bearer ${user.token}` },
+          timeout: 4000,
         });
-        setCompletedProblems(res.data.user.completedProblems || []);
+        if (isMounted && res.data?.user?.completedProblems) {
+          setCompletedProblems(res.data.user.completedProblems);
+        }
       } catch (err) {
-        console.error('Failed to load problem progress', err);
+        console.warn('Could not sync with profile, using cached data', err);
       } finally {
-        setLoading(false);
+        if (isMounted) {
+          setLoading(false);
+        }
       }
     };
 
     fetchSolvedData();
+
+    return () => {
+      isMounted = false;
+    };
   }, [user]);
 
-  // Toggle problem solved status in MongoDB
+  // Toggle problem solved status in MongoDB or localStorage
   const toggleProblem = async (problemId) => {
-    if (!user) return;
     setTogglingId(problemId);
+
+    const isCurrentlySolved = completedProblems.includes(problemId);
+    const updated = isCurrentlySolved
+      ? completedProblems.filter((id) => id !== problemId)
+      : [...completedProblems, problemId];
+
+    // Optimistically update UI immediately
+    setCompletedProblems(updated);
+
+    if (!user) {
+      try {
+        localStorage.setItem('guest_solved_problems', JSON.stringify(updated));
+      } catch (e) {
+        console.error('Failed to save to localStorage', e);
+      }
+      setTogglingId(null);
+      return;
+    }
 
     try {
       const res = await axios.post(
@@ -46,9 +84,11 @@ export default function SheetPage() {
         { problemId },
         { headers: { Authorization: `Bearer ${user.token}` } }
       );
-      setCompletedProblems(res.data.completedProblems || []);
+      if (res.data?.completedProblems) {
+        setCompletedProblems(res.data.completedProblems);
+      }
     } catch (err) {
-      console.error('Failed to toggle problem', err);
+      console.error('Failed to toggle problem on server', err);
     } finally {
       setTogglingId(null);
     }
@@ -92,9 +132,17 @@ export default function SheetPage() {
         <h1>Topic-Wise DSA Problems</h1>
         <p>
           Practice essential problems hand-picked for technical interviews. Check off problems as you solve
-          them—your record is saved permanently to MongoDB!
+          them to track your preparation progress.
         </p>
       </div>
+
+      {/* Guest Mode Indicator */}
+      {!user && (
+        <div className="sheet-guest-banner">
+          <span>💡 <strong>Guest Mode:</strong> Your solved progress is saved locally in this browser.</span>
+          <Link to="/login" className="sheet-guest-link">Log in to sync to cloud &rarr;</Link>
+        </div>
+      )}
 
       {/* Progress Card */}
       <div className="sheet-progress-card">
@@ -166,15 +214,20 @@ export default function SheetPage() {
       {/* Topic Tabs */}
       <div className="topic-tabs-scroll">
         <div className="topic-tabs">
+          <button
+            className={`topic-tab-btn ${selectedTopic === 'All' ? 'active' : ''}`}
+            onClick={() => setSelectedTopic('All')}
+          >
+            <span>All Topics</span>
+            <span className="topic-tab-count">
+              {totalSolved}/{totalProblems}
+            </span>
+          </button>
           {sheetTopics.map((topic) => {
-            const topicTotal =
-              topic === 'All'
-                ? totalProblems
-                : dsaSheetData.filter((p) => p.topic === topic).length;
-            const topicSolved =
-              topic === 'All'
-                ? totalSolved
-                : dsaSheetData.filter((p) => p.topic === topic && completedProblems.includes(p.id)).length;
+            const topicTotal = dsaSheetData.filter((p) => p.topic === topic).length;
+            const topicSolved = dsaSheetData.filter(
+              (p) => p.topic === topic && completedProblems.includes(p.id)
+            ).length;
 
             return (
               <button

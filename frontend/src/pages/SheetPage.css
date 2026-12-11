@@ -2,24 +2,53 @@
   max-width: 1160px;
   margin: 0 auto;
   padding: 40px 20px 80px;
-  animation: viz-enter 500ms ease-out both;
+  animation: viz-enter 400ms ease-out both;
 }
 
 .sheet-header {
   text-align: center;
-  margin-bottom: 32px;
+  margin-bottom: 24px;
+}
+
+/* Guest Banner */
+.sheet-guest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  background: rgba(0, 98, 255, 0.06);
+  border: 1px solid rgba(0, 98, 255, 0.2);
+  border-radius: 10px;
+  padding: 12px 18px;
+  margin-bottom: 24px;
+  font-size: 0.9rem;
+  color: #334155;
+}
+
+.sheet-guest-link {
+  color: #0062ff;
+  font-weight: 600;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 0.85rem;
+}
+
+.sheet-guest-link:hover {
+  text-decoration: underline;
 }
 
 .sheet-badge {
   display: inline-block;
   padding: 6px 14px;
-  border-radius: 50px;
-  background: rgba(99, 102, 241, 0.1);
-  color: #6366f1;
+  border-radius: 20px;
+  background: var(--accent-bg);
+  color: var(--accent);
   font-weight: 600;
   font-size: 0.85rem;
+  font-family: var(--mono);
   margin-bottom: 12px;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid var(--accent-border);
 }
 
 .sheet-header h1 {
@@ -39,12 +68,12 @@
 
 /* Progress Card */
 .sheet-progress-card {
-  background: var(--code-bg);
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   padding: 24px 28px;
-  margin-bottom: 32px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.02);
+  margin-bottom: 28px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .sheet-progress-top {
@@ -64,8 +93,9 @@
 
 .sheet-progress-ratio {
   font-size: 0.95rem;
-  color: #10b981;
-  font-weight: 600;
+  color: #0062ff;
+  font-family: var(--mono);
+  font-weight: 700;
 }
 
 .difficulty-pills {
@@ -76,42 +106,44 @@
 
 .pill {
   padding: 4px 12px;
-  border-radius: 20px;
-  font-size: 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: var(--mono);
   font-weight: 600;
 }
 
 .pill-easy {
   background: rgba(16, 185, 129, 0.12);
-  color: #059669;
-  border: 1px solid rgba(16, 185, 129, 0.25);
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .pill-med {
   background: rgba(245, 158, 11, 0.12);
   color: #d97706;
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(245, 158, 11, 0.28);
 }
 
 .pill-hard {
-  background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
-  border: 1px solid rgba(239, 68, 68, 0.25);
+  background: rgba(244, 63, 94, 0.12);
+  color: #e11d48;
+  border: 1px solid rgba(244, 63, 94, 0.28);
 }
 
 .sheet-progress-bar-bg {
   width: 100%;
-  height: 12px;
-  background: var(--border);
-  border-radius: 10px;
+  height: 8px;
+  background: var(--code-bg);
+  border-radius: 4px;
   overflow: hidden;
+  border: 1px solid var(--border);
 }
 
 .sheet-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, #10b981, #059669);
+  background: linear-gradient(90deg, var(--electric-blue), var(--light-green));
   transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-  border-radius: 10px;
+  border-radius: 4px;
 }
 
 /* Controls */
@@ -119,8 +151,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 16px;
-  margin-bottom: 24px;
+  gap: 14px;
+  margin-bottom: 20px;
   flex-wrap: wrap;
 }
 
@@ -131,35 +163,35 @@
 
 .sheet-search input {
   width: 100%;
-  padding: 12px 18px;
-  border-radius: 12px;
+  padding: 10px 16px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--code-bg);
   color: var(--text-h);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   box-sizing: border-box;
   font-family: inherit;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .sheet-search input:focus {
   outline: none;
-  border-color: #6366f1;
-  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
 }
 
 .sheet-filters-group {
   display: flex;
-  gap: 12px;
+  gap: 10px;
 }
 
 .sheet-filter-select {
-  padding: 12px 16px;
-  border-radius: 12px;
+  padding: 10px 14px;
+  border-radius: 6px;
   border: 1px solid var(--border);
-  background: var(--bg);
+  background: var(--code-bg);
   color: var(--text-h);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
   font-family: inherit;
@@ -168,7 +200,7 @@
 
 .sheet-filter-select:focus {
   outline: none;
-  border-color: #6366f1;
+  border-color: var(--accent);
 }
 
 /* Topic Tabs */
@@ -188,50 +220,52 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 16px;
-  background: var(--code-bg);
+  padding: 6px 14px;
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 24px;
+  border-radius: 6px;
   color: var(--text);
-  font-size: 0.9rem;
-  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: var(--mono);
+  font-weight: 500;
   cursor: pointer;
   transition: all 0.2s;
-  font-family: inherit;
 }
 
 .topic-tab-btn:hover {
-  background: var(--bg);
-  border-color: #6366f1;
-  color: #6366f1;
+  background: #f1f5f9;
+  border-color: #0062ff;
+  color: #0f172a;
 }
 
 .topic-tab-btn.active {
-  background: #6366f1;
-  border-color: #6366f1;
-  color: #fff;
-  box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+  background: #0062ff;
+  border-color: #0062ff;
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 98, 255, 0.25);
 }
 
 .topic-tab-count {
-  font-size: 0.75rem;
-  padding: 2px 7px;
-  border-radius: 12px;
-  background: rgba(0, 0, 0, 0.06);
+  font-size: 0.72rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: #e2e8f0;
+  color: #475569;
 }
 
 .topic-tab-btn.active .topic-tab-count {
   background: rgba(255, 255, 255, 0.25);
-  color: #fff;
+  color: #ffffff;
 }
 
 /* Table */
 .sheet-table-wrapper {
-  background: var(--bg);
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 16px;
+  border-radius: 10px;
   overflow: hidden;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
 .sheet-table {
@@ -241,22 +275,23 @@
 }
 
 .sheet-table th {
-  background: var(--code-bg);
-  padding: 14px 20px;
-  font-size: 0.85rem;
+  background: #f8fafc;
+  padding: 12px 18px;
+  font-size: 0.8rem;
+  font-family: var(--mono);
   font-weight: 700;
-  color: var(--text);
+  color: #64748b;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border-bottom: 1px solid var(--border);
 }
 
 .sheet-table td {
-  padding: 16px 20px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
-  font-size: 0.95rem;
-  transition: background-color 0.2s;
+  font-size: 0.92rem;
+  transition: background-color 0.15s;
 }
 
 .sheet-table tr:last-child td {
@@ -264,11 +299,11 @@
 }
 
 .sheet-table tr:hover td {
-  background-color: rgba(99, 102, 241, 0.02);
+  background-color: #f8fafc;
 }
 
 .sheet-table tr.row-solved td {
-  background-color: rgba(16, 185, 129, 0.025);
+  background-color: rgba(16, 185, 129, 0.04);
 }
 
 /* Status Button Checkbox */
@@ -276,15 +311,15 @@
   width: 26px;
   height: 26px;
   border-radius: 6px;
-  border: 2px solid var(--border);
-  background: var(--bg);
+  border: 1.5px solid #cbd5e1;
+  background: #ffffff;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   font-weight: 800;
-  color: #fff;
+  color: #ffffff;
   transition: all 0.2s ease;
   padding: 0;
 }
@@ -297,54 +332,60 @@
 .status-check-btn.solved {
   background: #10b981;
   border-color: #10b981;
-  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.35);
+  color: #ffffff;
+  box-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
 }
 
 /* Problem Title */
 .problem-title {
   font-weight: 600;
-  color: var(--text-h);
+  color: #0f172a;
 }
 
 .problem-title.title-solved {
-  color: var(--text);
+  color: #94a3b8;
   text-decoration: line-through;
-  opacity: 0.85;
+  opacity: 0.8;
 }
 
 .topic-badge {
   display: inline-block;
-  padding: 3px 10px;
-  border-radius: 8px;
-  background: var(--code-bg);
-  color: var(--text);
-  font-size: 0.82rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: rgba(0, 98, 255, 0.08);
+  color: #0062ff;
+  border: 1px solid rgba(0, 98, 255, 0.22);
+  font-family: var(--mono);
+  font-size: 0.76rem;
   font-weight: 600;
-  border: 1px solid var(--border);
 }
 
 /* Difficulty Badges */
 .diff-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 8px;
-  font-size: 0.82rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.78rem;
+  font-family: var(--mono);
   font-weight: 700;
 }
 
 .diff-easy {
   background: rgba(16, 185, 129, 0.12);
-  color: #059669;
+  color: #047857;
+  border: 1px solid rgba(16, 185, 129, 0.28);
 }
 
 .diff-medium {
   background: rgba(245, 158, 11, 0.12);
   color: #d97706;
+  border: 1px solid rgba(245, 158, 11, 0.28);
 }
 
 .diff-hard {
-  background: rgba(239, 68, 68, 0.12);
-  color: #dc2626;
+  background: rgba(244, 63, 94, 0.12);
+  color: #e11d48;
+  border: 1px solid rgba(244, 63, 94, 0.28);
 }
 
 /* Action Links */
@@ -354,25 +395,23 @@
 }
 
 .action-btn-practice {
-  padding: 6px 12px;
-  background: rgba(99, 102, 241, 0.1);
-  color: #6366f1;
+  padding: 6px 14px;
+  background: #f8fafc;
+  color: #0062ff;
   text-decoration: none;
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-family: var(--mono);
   font-weight: 600;
   transition: all 0.2s;
-  border: 1px solid rgba(99, 102, 241, 0.2);
+  border: 1px solid #cbd5e1;
 }
 
 .action-btn-practice:hover {
-  background: #6366f1;
-  color: #fff;
+  background: rgba(0, 98, 255, 0.08);
+  border-color: #0062ff;
+  color: #0062ff;
 }
-
-
-
-
 
 /* Loading & Empty */
 .sheet-loading,
@@ -380,16 +419,17 @@
   padding: 60px 20px;
   text-align: center;
   color: var(--text);
-  font-size: 1.05rem;
+  font-size: 1rem;
+  font-family: var(--mono);
 }
 
 .sheet-reset-btn {
   margin-top: 14px;
   padding: 8px 18px;
-  background: #6366f1;
-  color: #fff;
-  border: none;
-  border-radius: 8px;
+  background: #0062ff;
+  color: #ffffff;
+  border: 1px solid #0062ff;
+  border-radius: 6px;
   font-weight: 600;
   cursor: pointer;
 }

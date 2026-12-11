@@ -1,8 +1,9 @@
 .dashboard-container {
   padding: 3rem 2rem;
-  max-width: 800px;
+  max-width: 840px;
   margin: 0 auto;
   min-height: calc(100vh - 140px);
+  animation: viz-enter 400ms ease-out both;
 }
 
 .dashboard-container h1 {
@@ -12,29 +13,30 @@
 }
 
 .dashboard-card {
-  background: var(--code-bg);
+  background: var(--card-bg);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   padding: 2rem;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
 }
 
 .dashboard-card h2 {
-  font-size: 1.5rem;
+  font-size: 1.35rem;
   margin-bottom: 1.5rem;
   color: var(--text-h);
   border-bottom: 1px solid var(--border);
-  padding-bottom: 0.5rem;
+  padding-bottom: 0.75rem;
 }
 
 .detail-row {
   display: flex;
   margin-bottom: 1rem;
-  font-size: 1.05rem;
+  font-size: 0.98rem;
+  align-items: center;
 }
 
 .detail-label {
-  font-weight: 600;
+  font-weight: 500;
   width: 150px;
   color: var(--text);
 }
@@ -42,15 +44,51 @@
 .detail-value {
   color: var(--text-h);
   font-family: var(--mono);
-  background: var(--bg);
-  padding: 2px 8px;
-  border-radius: 4px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 0.9rem;
 }
 
 .dashboard-actions {
   margin-top: 2rem;
   display: flex;
-  gap: 1rem;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.dashboard-actions a.auth-button {
+  padding: 10px 18px;
+  border-radius: 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s ease;
+}
+
+.dashboard-actions a.auth-button:first-child {
+  background: var(--accent);
+  color: #022c22 !important;
+  border: 1px solid var(--accent);
+}
+
+.dashboard-actions a.auth-button:first-child:hover {
+  background: var(--accent-hover);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.dashboard-actions a.auth-button:not(:first-child) {
+  background: var(--code-bg);
+  color: var(--text-h) !important;
+  border: 1px solid var(--border);
+}
+
+.dashboard-actions a.auth-button:not(:first-child):hover {
+  background: var(--border);
+  border-color: #475569;
 }
 
 .progress-stats {
@@ -62,10 +100,13 @@
 }
 
 .progress-count {
-  font-size: 1.1rem;
+  font-size: 1rem;
+  font-family: var(--mono);
+  color: var(--text);
 }
 
 .progress-percent {
-  font-size: 1.5rem;
-  color: #10b981;
+  font-size: 1.4rem;
+  font-family: var(--mono);
+  color: var(--accent);
 }

@@ -1,19 +1,79 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap');
 
 :root {
-  --text: #5f6b63;
-  --text-h: #17231e;
-  --bg: #f2f5ef;
-  --border: #d6dfd4;
-  --code-bg: #e9efe6;
-  --accent: #a7cf37;
-  --accent-bg: rgba(167, 207, 55, 0.18);
-  --accent-border: rgba(101, 133, 22, 0.55);
-  --sans: 'Space Grotesk', 'Avenir Next', sans-serif;
-  --heading: 'Space Grotesk', 'Avenir Next', sans-serif;
-  --mono: 'DM Mono', ui-monospace, monospace;
+  /* Clean White / Light Theme Palette */
+  --bg: #ffffff;
+  --card-bg: #ffffff;
+  --surface: #f8fafc;
+  --text: #475569;
+  --text-h: #0f172a;
+  --text-muted: #64748b;
+  --border: #e2e8f0;
+  --border-focus: #0062ff;
+  --code-bg: #f8fafc;
 
-  font: 16px/1.5 var(--sans);
+  /* Electric Blue (Primary) & Light Green (Secondary) */
+  --electric-blue: #0062ff;
+  --electric-blue-hover: #0052d9;
+  --electric-blue-bg: rgba(0, 98, 255, 0.08);
+  --electric-blue-border: rgba(0, 98, 255, 0.25);
+  --electric-blue-glow: rgba(0, 98, 255, 0.22);
+
+  --light-green: #10b981;
+  --light-green-hover: #059669;
+  --light-green-bg: rgba(16, 185, 129, 0.1);
+  --light-green-border: rgba(16, 185, 129, 0.28);
+  --light-green-glow: rgba(16, 185, 129, 0.2);
+
+  /* Primary Brand Accent -> Electric Blue */
+  --accent: var(--electric-blue);
+  --accent-hover: var(--electric-blue-hover);
+  --accent-bg: var(--electric-blue-bg);
+  --accent-border: var(--electric-blue-border);
+  --accent-glow: var(--electric-blue-glow);
+
+  /* Secondary & Combo Accents */
+  --accent-green: var(--light-green);
+  --accent-green-hover: var(--light-green-hover);
+  --accent-green-bg: var(--light-green-bg);
+  --accent-green-border: var(--light-green-border);
+  --accent-green-glow: var(--light-green-glow);
+
+  --cyan: #06b6d4;
+  --cyan-bg: rgba(6, 182, 212, 0.08);
+  --cyan-border: rgba(6, 182, 212, 0.25);
+  --purple: #8b5cf6;
+  --purple-bg: rgba(139, 92, 246, 0.08);
+  --purple-border: rgba(139, 92, 246, 0.25);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245, 158, 11, 0.08);
+  --amber-border: rgba(245, 158, 11, 0.25);
+  --coral: #f43f5e;
+  --coral-bg: rgba(244, 63, 94, 0.08);
+  --coral-border: rgba(244, 63, 94, 0.25);
+  --indigo: #4f46e5;
+
+  /* Visualizer Palette */
+  --viz-base: #e2e8f0;           /* Border/Base block color */
+  --viz-base-text: #0f172a;      /* Dark readable text */
+  --viz-active: #f59e0b;         /* Electric Amber for comparing/traversing */
+  --viz-active-text: #0f172a;    /* High contrast text */
+  --viz-highlight: #f43f5e;      /* Electric Coral for swapping/deleting */
+  --viz-highlight-text: #ffffff; /* White text on red/coral */
+  --viz-done: #10b981;           /* Light Green for sorted/inserted */
+  --viz-done-text: #ffffff;      /* Contrast text */
+  --viz-teal: #06b6d4;
+  --viz-amber: #f59e0b;
+  --viz-coral: #f43f5e;
+  --viz-accent: var(--electric-blue);
+  --viz-blue: var(--electric-blue);
+
+  /* Typography */
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Fira Code', 'Inter', monospace;
+  --mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  font: 16px/1.6 var(--sans);
   color: var(--text);
   background: var(--bg);
   color-scheme: light;
@@ -27,12 +87,10 @@ body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-image: linear-gradient(rgba(23, 35, 30, 0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(23, 35, 30, 0.025) 1px, transparent 1px);
-  background-size: 28px 28px;
+  background-color: var(--bg);
 }
 
 #root {
-  width: 100%;
   width: 100%;
   min-height: 100svh;
   display: flex;
@@ -41,27 +99,47 @@ body {
 }
 
 h1,
-h2 {
+h2,
+h3,
+h4 {
   font-family: var(--heading);
-  font-weight: 500;
+  font-weight: 600;
   color: var(--text-h);
+  letter-spacing: -0.5px;
 }
 
 h1 {
   font-size: 2.6rem;
-  letter-spacing: 0;
   margin: 0;
 }
+
 h2 {
-  font-size: 1.25rem;
-  line-height: 1.25;
-  letter-spacing: 0;
-  margin: 0 0 8px;
+  font-size: 1.4rem;
+  line-height: 1.3;
+  margin: 0 0 10px;
 }
+
 p {
   margin: 0;
 }
 
+/* Custom Sleek Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Technical Code Blocks & Counters */
 code,
 .counter {
   font-family: var(--mono);
@@ -71,10 +149,11 @@ code,
 }
 
 code {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   line-height: 1.4;
-  padding: 4px 8px;
+  padding: 3px 8px;
   background: var(--code-bg);
+  border: 1px solid var(--border);
 }
 
 @media (max-width: 640px) {
@@ -94,3 +173,35 @@ code {
   flex: 1;
 }
 
+/* Base Form & Interactive Elements */
+input, select, button, .btn {
+  font-family: inherit;
+  background: var(--code-bg);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 16px;
+  transition: all 0.2s ease;
+}
+
+input:focus, select:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-bg);
+}
+
+button:hover, .btn:hover {
+  background: var(--border);
+  cursor: pointer;
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+a:hover {
+  color: var(--accent);
+  text-decoration: none;
+}

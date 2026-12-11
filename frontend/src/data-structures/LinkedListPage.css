@@ -1,49 +1,50 @@
 .ll-page {
   max-width: 900px;
   margin: 0 auto;
-  padding: 40px 20px;
-  animation: viz-enter 400ms ease-out;
+  padding: 40px 20px 80px;
+  animation: viz-enter 400ms ease-out both;
 }
 
 .ll-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 28px;
 }
 
 .ll-header h2 {
-  font-size: 2.2rem;
+  font-size: 2.4rem;
   color: var(--text-h);
   margin: 0 0 8px;
 }
 
 .ll-header p {
   color: var(--text);
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   margin: 0;
 }
 
 .ll-log-box {
-  background: var(--code-bg, #f4f3ec);
-  border: 1px solid var(--border, #e5e4e7);
+  background: var(--code-bg);
+  border: 1px solid var(--border);
   padding: 16px;
-  border-radius: 8px;
+  border-radius: 6px;
   color: var(--text);
-  margin-top: 32px; margin-bottom: 0;
-  font-size: 1rem;
+  margin-top: 32px;
+  margin-bottom: 0;
+  font-size: 0.92rem;
   height: 140px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
   gap: 8px;
   scroll-behavior: smooth;
-  font-family: monospace;
+  font-family: var(--mono);
 }
 
 .log-entry {
   padding: 4px 8px;
-  border-left: 3px solid #6366f1;
-  background: rgba(99, 102, 241, 0.05);
-  animation: fade-in 0.3s ease-out;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-bg);
+  animation: fade-in 0.25s ease-out;
 }
 
 @keyframes fade-in {
@@ -63,12 +64,13 @@
 
 .ll-head-label {
   font-weight: 700;
-  font-size: 1rem;
-  color: var(--text-h);
-  background: var(--code-bg, #f4f3ec);
+  font-size: 0.9rem;
+  font-family: var(--mono);
+  color: var(--accent);
+  background: var(--code-bg);
   padding: 6px 12px;
   border-radius: 6px;
-  border: 1px solid var(--border, #e5e4e7);
+  border: 1px solid var(--border);
   margin-right: 8px;
 }
 
@@ -80,82 +82,84 @@
 
 .ll-node {
   display: flex;
-  border: 2px solid var(--border, #e5e4e7);
-  border-radius: 8px;
+  border: 2px solid var(--border);
+  border-radius: 6px;
   overflow: hidden;
-  background: var(--bg, #fff);
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+  background: var(--card-bg);
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .ll-val {
   padding: 12px 16px;
   font-weight: 700;
   font-size: 1.3rem;
+  font-family: var(--mono);
   color: var(--text-h);
-  border-right: 2px solid var(--border, #e5e4e7);
-  transition: all 0.3s ease;
+  border-right: 2px solid var(--border);
+  transition: all 0.25s ease;
 }
 
 .ll-ptr {
   padding: 0 16px;
-  background: var(--code-bg, #f4f3ec);
+  background: var(--code-bg);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: all 0.3s ease;
+  transition: all 0.25s ease;
 }
 
 .ll-ptr-dot {
   width: 10px;
   height: 10px;
-  background: #a19ea8;
+  background: #cbd5e1;
   border-radius: 50%;
-  transition: background 0.3s ease;
+  transition: background 0.25s ease;
 }
 
 .ll-node.active {
-  border-color: #6366f1;
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 10px 20px rgba(99, 102, 241, 0.25);
+  border-color: var(--viz-active);
+  transform: translateY(-5px) scale(1.04);
+  box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
 }
 
 .ll-node.active .ll-val {
-  background: #6366f1;
-  color: #fff;
-  border-right-color: #6366f1;
+  background: var(--viz-active);
+  color: var(--viz-active-text);
+  border-right-color: var(--viz-active);
 }
 
 .ll-node.active .ll-ptr {
-  background: rgba(99, 102, 241, 0.1);
+  background: rgba(251, 191, 36, 0.15);
 }
 
 .ll-node.active .ll-ptr-dot {
-  background: #6366f1;
+  background: var(--viz-active);
 }
 
 .ll-arrow {
-  font-size: 1.5rem;
-  color: #a19ea8;
+  font-size: 1.4rem;
+  color: var(--accent);
   font-weight: bold;
 }
 
 .ll-null-node {
   padding: 12px 16px;
   font-weight: 700;
-  font-size: 1.2rem;
-  color: #a19ea8;
-  border: 2px dashed #a19ea8;
-  border-radius: 8px;
-  background: var(--code-bg, #f4f3ec);
+  font-size: 1.1rem;
+  font-family: var(--mono);
+  color: var(--text-muted);
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  background: var(--code-bg);
 }
 
 .ll-controls-box {
-  background: var(--bg, #fff);
-  border: 1px solid var(--border, #e5e4e7);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
   padding: 24px;
-  border-radius: 12px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
 }
 
 @media (max-width: 768px) {
